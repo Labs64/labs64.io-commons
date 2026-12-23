@@ -67,7 +67,7 @@
         <!-- renovate: datasource=maven depName=org.projectlombok:lombok-mapstruct-binding -->
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <!-- renovate: datasource=maven depName=org.mapstruct:mapstruct -->
-        <mapstruct.version>1.7.0.Beta2</mapstruct.version>
+        <mapstruct.version>1.7.0.RC1</mapstruct.version>
         <!-- renovate: datasource=maven depName=org.openapitools:jackson-databind-nullable -->
         <openapitools.version>0.2.13</openapitools.version>
         <protobuf-java.version>4.36.2</protobuf-java.version>
