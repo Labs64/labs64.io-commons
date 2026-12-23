@@ -36,11 +36,10 @@
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- Security overrides ahead of Spring Boot's BOM (Boot 4.1.3): drop each property once Boot
-             ships at least that version. Boot 4.1.3 itself ships the fixed Jackson (3.1.8 with
-             2.21.8), Netty (4.2.20.Final) and RabbitMQ amqp-client (5.37.1), so those are not
-             overridden; Tomcat and OpenTelemetry stay above what Boot ships. Fixes: Tomcat
-             CVE-2026-65905/65182/68525, opentelemetry-api CVE-2026-118259 (before 1.67).
+        <!-- Security overrides ahead of Spring Boot's BOM (Boot 4.2.1): drop each property once Boot
+             ships at least that version. Boot 4.2.1 itself ships the fixed Jackson (3.1.9 with
+             2.21.9), Netty (4.2.22.Final) and Tomcat (11.0.30), so those are not overridden;
+             OpenTelemetry stays above what Boot ships (1.68.0).
              Should Jackson need an override again, move it through its two BOM properties,
              jackson-bom.version (Jackson 3) and jackson-2-bom.version (the Jackson 2 annotations
              line), rather than pinning single artifacts: Boot manages them as a coordinated pair,
@@ -50,8 +49,6 @@
         <!-- Spring Boot's own property for the OpenTelemetry BOM. -->
         <!-- renovate: datasource=maven depName=io.opentelemetry:opentelemetry-bom -->
         <opentelemetry.version>1.69.1</opentelemetry.version>
-        <!-- renovate: datasource=maven depName=org.apache.tomcat.embed:tomcat-embed-core -->
-        <tomcat.version>11.0.30</tomcat.version>
 
         <!-- Third-party versions shared by more than one module. The `renovate:` annotations
              cover properties no dependency in THIS repository references (the modules that
