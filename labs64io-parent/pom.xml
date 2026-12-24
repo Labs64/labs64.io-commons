@@ -68,7 +68,7 @@
         <!-- renovate: datasource=maven depName=org.openapitools:jackson-databind-nullable -->
         <openapitools.version>0.2.13</openapitools.version>
         <protobuf-java.version>4.37.1</protobuf-java.version>
-        <springdoc.version>3.3.0</springdoc.version>
+        <springdoc.version>3.3.1</springdoc.version>
         <!-- Both reach every service through the Cerbos SDK (auth-context starter), which pins older ones;
              guava < 33.7 carries CVE-2026-102554. Imported/managed in dependencyManagement below, which is
              also what lets Renovate see them. Guava stays on the -android flavour the SDK ships. -->
@@ -91,7 +91,7 @@
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <!-- renovate: datasource=maven depName=org.apache.maven.plugins:maven-shade-plugin -->
         <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
-        <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+        <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
         <!-- renovate: datasource=maven depName=org.openapitools:openapi-generator-maven-plugin -->
         <openapi-generator-maven-plugin.version>7.28.0</openapi-generator-maven-plugin.version>
     </properties>
