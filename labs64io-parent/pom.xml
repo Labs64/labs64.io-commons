@@ -38,14 +38,25 @@
 
         <!-- Security overrides ahead of Spring Boot's BOM (Boot 4.2.1): drop each property once Boot
              ships at least that version. Boot 4.2.1 itself ships the fixed Jackson (3.1.9 with
-             2.21.9), Netty (4.2.22.Final) and Tomcat (11.0.30), so those are not overridden;
+             2.21.9), Netty (4.2.22.Final) and Tomcat (11.0.30), so those need no security override;
              OpenTelemetry stays above what Boot ships (1.68.0).
              Should Jackson need an override again, move it through its two BOM properties,
              jackson-bom.version (Jackson 3) and jackson-2-bom.version (the Jackson 2 annotations
              line), rather than pinning single artifacts: Boot manages them as a coordinated pair,
              and overriding tools.jackson.core:jackson-databind alone left jackson-annotations
              behind — a request-time NoClassDefFoundError (JsonApplyView) that crash-looped pods.
-             Stay on the Jackson minor line Boot ships. -->
+             Never take jackson-bom (3) to a minor Boot does not ship. jackson-2-bom is ahead of Boot
+             (below): a newer annotations line still serves Boot's Jackson 3, an older one does not. -->
+        <!-- Each drops once Boot ships at least that version. flyway 13 is a major ahead of Boot
+             12, which Boot itself is not tested against: run the migrations when it moves. -->
+        <!-- renovate: datasource=maven depName=com.fasterxml.jackson:jackson-bom -->
+        <jackson-2-bom.version>2.23.1</jackson-2-bom.version>
+        <!-- renovate: datasource=maven depName=org.flywaydb:flyway-core -->
+        <flyway.version>13.15.0</flyway.version>
+        <!-- renovate: datasource=maven depName=com.google.code.gson:gson -->
+        <gson.version>2.15.0</gson.version>
+        <!-- renovate: datasource=maven depName=org.mockito:mockito-bom -->
+        <mockito.version>5.25.0</mockito.version>
         <!-- Spring Boot's own property for the OpenTelemetry BOM. -->
         <!-- renovate: datasource=maven depName=io.opentelemetry:opentelemetry-bom -->
         <opentelemetry.version>1.69.1</opentelemetry.version>
